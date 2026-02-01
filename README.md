@@ -15,7 +15,7 @@ docker-compose up -d
 ### Using Pre-built Image from GitHub Container Registry
 
 ```bash
-docker run -d -p 8080:8080 --name jellyfin-cover-web ghcr.io/veruslucian/jellyfin-cover-web:latest
+docker run -d -p 8080:8080 --name jellyfin-cover-web ghcr.io/veruslucian/jellyfin-cover-generator:latest
 ```
 
 Access at `http://localhost:8080`

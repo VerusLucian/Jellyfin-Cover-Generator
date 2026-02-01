@@ -1,0 +1,9 @@
+version: '3.8'
+
+services:
+  web:
+    image: ghcr.io/veruslucian/jellyfin-cover-generator:latest
+    container_name: jellyfin-cover-web
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
