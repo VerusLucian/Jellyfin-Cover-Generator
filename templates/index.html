@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jellyfin Cover Generator - Create Custom Library Covers</title>
+    <meta name="description"
+        content="Free web tool to generate styled library covers for Jellyfin. Upload your image, add a title, and create beautiful covers with shadow overlay effects.">
+    <meta name="keywords"
+        content="jellyfin, cover generator, library covers, jellyfin tools, media server, custom covers">
+    <meta name="author" content="Jellyfin Cover Web">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Jellyfin Cover Generator - Create Custom Library Covers">
+    <meta property="og:description"
+        content="Free web tool to generate styled library covers for Jellyfin. Upload your image, add a title, and create beautiful covers instantly.">
+    <meta property="og:site_name" content="Jellyfin Cover Generator">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Jellyfin Cover Generator - Create Custom Library Covers">
+    <meta name="twitter:description"
+        content="Free web tool to generate styled library covers for Jellyfin. Upload your image, add a title, and create beautiful covers instantly.">
+
+    <link rel="canonical" href="https://jellycover.softcone.nl/">
+
+    <!-- Favicon -->
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎬</text></svg>">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 100%;
+            padding: 40px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+            text-align: center;
+        }
+
+        .subtitle {
+            color: #666;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="file"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        input[type="file"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        input[type="file"] {
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        .help-text {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        input[type="range"] {
+            flex: 1;
+            height: 6px;
+            border-radius: 3px;
+            background: #e0e0e0;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #667eea;
+            cursor: pointer;
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #667eea;
+            cursor: pointer;
+            border: none;
+        }
+
+        .slider-value {
+            min-width: 40px;
+            text-align: center;
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .preview-container {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        #preview-image {
+            max-width: 100%;
+            border-radius: 8px;
+            margin-top: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+
+        .download-btn {
+            display: none;
+            margin-top: 15px;
+            padding: 12px 24px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(40, 167, 69, 0.3);
+        }
+
+        .loading {
+            display: none;
+            margin-top: 15px;
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 12px;
+            color: #999;
+            line-height: 1.6;
+        }
+
+        .footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        .footer .credits {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #e0e0e0;
+            font-size: 11px;
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <div class="container">
+            <h1>🎬 Jellyfin Cover Generator</h1>
+            <p class="subtitle">Create styled library covers for Jellyfin</p>
+
+            <form method="POST" action="/generate" enctype="multipart/form-data" id="coverForm">
+                <div class="form-group">
+                    <label for="image">Source Image</label>
+                    <input type="file" id="image" name="image" accept="image/*" required>
+                    <p class="help-text">Recommended: 16:9 aspect ratio (e.g., 1920x1080)</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="title">Library Title</label>
+                    <input type="text" id="title" name="title" placeholder="e.g., Movies, TV Shows" required>
+                    <p class="help-text">The text to display on the cover</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="shadow">Shadow Overlay</label>
+                    <div class="slider-container">
+                        <input type="range" id="shadow" name="shadow" min="0" max="1" step="0.1" value="0.6">
+                        <span class="slider-value" id="shadowValue">0.6</span>
+                    </div>
+                    <p class="help-text">0 = no shadow, 1 = maximum shadow</p>
+                </div>
+
+                <button type="submit" class="btn" id="generateBtn">Generate Cover</button>
+            </form>
+
+            <div class="loading" id="loading">Generating cover...</div>
+
+            <div class="preview-container">
+                <img id="preview-image" alt="Uploaded image preview for Jellyfin cover generation">
+                <button class="download-btn" id="downloadBtn">Download Cover</button>
+            </div>
+
+            <footer class="footer">
+                Powered by <a href="https://github.com/eebette/jellyfin-tools" target="_blank"
+                    rel="noopener">jellyfin-tools</a>
+                <div class="credits">
+                    Powered by ✨ procrastination ✨ | Copyright © 2026 Boredom Studios LLC<br>
+                    Created by <a href="https://github.com/VerusLucian" target="_blank" rel="noopener">VerusLucian</a>.
+                    No rights reserved. Steal at will. 🤷‍♂️
+                </div>
+            </footer>
+        </div>
+    </main>
+
+    <script>
+        const shadowSlider = document.getElementById('shadow');
+        const shadowValue = document.getElementById('shadowValue');
+        const imageInput = document.getElementById('image');
+        const previewImage = document.getElementById('preview-image');
+        const coverForm = document.getElementById('coverForm');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const loading = document.getElementById('loading');
+        const generateBtn = document.getElementById('generateBtn');
+
+        let currentFileId = null;
+
+        shadowSlider.addEventListener('input', (e) => {
+            shadowValue.textContent = e.target.value;
+        });
+
+        imageInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    previewImage.src = e.target.result;
+                    previewImage.style.display = 'block';
+                    downloadBtn.style.display = 'none';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        coverForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const formData = new FormData(coverForm);
+
+            generateBtn.disabled = true;
+            loading.style.display = 'block';
+            downloadBtn.style.display = 'none';
+
+            try {
+                const response = await fetch('/generate', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (data.error) {
+                    alert('Error: ' + data.error);
+                } else {
+                    previewImage.src = data.image;
+                    previewImage.style.display = 'block';
+                    currentFileId = data.file_id;
+                    downloadBtn.style.display = 'inline-block';
+                }
+            } catch (error) {
+                alert('Error: ' + error.message);
+            } finally {
+                generateBtn.disabled = false;
+                loading.style.display = 'none';
+            }
+        });
+
+        downloadBtn.addEventListener('click', () => {
+            if (currentFileId) {
+                window.location.href = '/download/' + currentFileId;
+            }
+        });
+    </script>
+</body>
+
+</html>
