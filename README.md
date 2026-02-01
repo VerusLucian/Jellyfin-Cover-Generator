@@ -6,8 +6,16 @@ Web interface for [jellyfin-tools](https://github.com/eebette/jellyfin-tools) to
 
 ## Quick Start
 
+### Using Docker Compose (build locally)
+
 ```bash
 docker-compose up -d
+```
+
+### Using Pre-built Image from GitHub Container Registry
+
+```bash
+docker run -d -p 8080:8080 --name jellyfin-cover-web ghcr.io/veruslucian/jellyfin-cover-web:latest
 ```
 
 Access at `http://localhost:8080`
